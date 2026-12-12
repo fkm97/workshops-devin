@@ -15,6 +15,7 @@ Automate authentication flows within Postman to test role-restricted routes effe
   ```javascript
   var jsonData = pm.response.json();
   pm.collectionVariables.set("jwt_token", jsonData.access_token);
+  ```
 
   Step 2: Collection-Level Authentication
 Set authentication type to Bearer Token with value {{jwt_token}} for all sub-folders.

@@ -26,3 +26,4 @@ Ensure service reliability, error resilience, and correct logic enforcement usin
   pm.test("Status code is 201 Created", function () {
       pm.response.to.have.status(201);
   });
+  ```

@@ -1,4 +1,4 @@
-# Chapter 4: API Security
+# Chapter 5-A: API Security
 
 Add authentication and authorization to the Employee API: from basic API key protection to JWT-based auth.
 

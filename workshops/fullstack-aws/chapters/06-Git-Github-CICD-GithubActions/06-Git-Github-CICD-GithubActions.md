@@ -1,8 +1,3 @@
----
-
-### Folder: `06-Git-Github-CICD-GithubActions`
-
-```markdown
 # 06-Git-Github-CICD-GithubActions
 
 ## 🎯 Phase Goal

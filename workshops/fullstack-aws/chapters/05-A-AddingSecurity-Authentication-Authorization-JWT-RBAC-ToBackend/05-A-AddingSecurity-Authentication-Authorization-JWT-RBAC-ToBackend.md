@@ -1,6 +1,3 @@
-### Folder: `05-A-AddingSecurity-Authentication-Authorization-JWT-RBAC-ToBackend/README.md`
-
-```markdown
 # 05-A-AddingSecurity-Authentication-Authorization-JWT-RBAC-ToBackend
 
 ## 🎯 Phase Goal

@@ -19,3 +19,4 @@ Automate the provisioning, management, and lifecycle of the **Bank Design** clou
   ├── variables.tf     # Configurable inputs (region, instance types, DB credentials)
   ├── outputs.tf       # Exported resource details (S3 URL, EC2 Public IP)
   └── terraform.tfvars # Environment variable assignments
+  ```

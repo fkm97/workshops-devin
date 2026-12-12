@@ -1,4 +1,3 @@
-```markdown
 # Deploying a Serverless CRUD REST API with AWS Lambda & Terraform
 
 This guide details how to build and deploy a serverless REST API using a standalone Python Lambda function file, AWS API Gateway (HTTP API), and Terraform in the `us-east-1` region.
@@ -214,6 +213,3 @@ terraform destroy
 
 * Type `yes` and press **Enter** to confirm cleanup.
 
-```
-
-```

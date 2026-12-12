@@ -1,4 +1,4 @@
-# Chapter 4: API Security
+# Chapter 5-B: API Security
 
 Add authentication and authorization to the Employee API: from basic API key protection to JWT-based auth.
 
@@ -6,8 +6,8 @@ Add authentication and authorization to the Employee API: from basic API key pro
 
 | File | Description |
 |------|-------------|
-| [basic-security.md](./basic-security.md) | API key auth, input validation, rate limiting basics |
-| [jwt-security.md](./jwt-security.md) | JWT authentication: login, token generation, protected routes |
+| [basic-security.md](../05-A-AddingSecurity-Authentication-Authorization-JWT-RBAC-ToBackend/basic-security.md) | API key auth, input validation, rate limiting basics |
+| [jwt-security.md](../05-A-AddingSecurity-Authentication-Authorization-JWT-RBAC-ToBackend/jwt-security.md) | JWT authentication: login, token generation, protected routes |
 
 ## Learning Outcomes
 

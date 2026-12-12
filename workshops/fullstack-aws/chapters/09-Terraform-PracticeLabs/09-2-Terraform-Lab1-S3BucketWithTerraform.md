@@ -1,4 +1,3 @@
-```markdown
 # Provisioning an AWS S3 Bucket with Terraform
 
 This guide walks through creating and managing an Amazon S3 bucket in the `us-east-1` region using HashiCorp Terraform.
@@ -81,6 +80,3 @@ terraform destroy
 
 * When prompted, type `yes` and press **Enter** to confirm deletion.
 
-```
-
-```

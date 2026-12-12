@@ -26,13 +26,13 @@ A deployable, portfolio-ready full-stack app on AWS, built with AI-assisted codi
 
 | Chapter | Topic | What's Covered |
 |---|---|---|
-| [01: Vibe Coding](./chapters/01-vibe-coding/) | Fundamentals | Prompting strategies, building a FastAPI app with AI |
-| [02: Backend & Databases](./chapters/02-backend-databases/) | Backend | Employee CRUD API, MongoDB integration |
-| [03: Testing](./chapters/03-testing/) | TDD | TDD cycle, writing tests with AI assistance |
-| [04: Security](./chapters/04-security/) | Auth | API key security, JWT authentication |
+| [01: Vibe Coding](./chapters/01-Fundamentals-OOD-VibeCoding-LogicBuilding/) | Fundamentals | Prompting strategies, building a FastAPI app with AI |
+| [02: Backend & Databases](./chapters/02-BackendWithRestApi-CRUD-MVCFlow_Filter_Search/) | Backend | Employee CRUD API, MongoDB integration |
+| [04: Testing](./chapters/04-Testing-UnitTesting-ApiTestingWithPostman/) | TDD | TDD cycle, writing tests with AI assistance |
+| [05-A: Security](./chapters/05-A-AddingSecurity-Authentication-Authorization-JWT-RBAC-ToBackend/) | Auth | API key security, JWT authentication |
 | [05: Infrastructure](./chapters/05-infrastructure/) | IaC | Terraform fundamentals, provisioning AWS resources |
-| [06: Cloud & DevOps/CI/CD](./chapters/06-cloud-cicd/) | AWS/DevOps | EC2, Lambda, API Gateway, S3, GitHub Actions |
-| [07: React](./chapters/07-react/) | Frontend | React labs, component architecture, full-stack integration |
+| [06: Cloud & DevOps/CI/CD](./chapters/06-Git-Github-CICD-GithubActions/) | AWS/DevOps | EC2, Lambda, API Gateway, S3, GitHub Actions |
+| [07: React](./chapters/07-ReactFrontend-ConnectWithBackend/) | Frontend | React labs, component architecture, full-stack integration |
 
 ---
 
@@ -41,7 +41,7 @@ A deployable, portfolio-ready full-stack app on AWS, built with AI-assisted codi
 | Project | Stack | Description |
 |---|---|---|
 | [01: Task Tracker](./projects/01-task-tracker/) | React + Lambda + MongoDB | Kanban-style task board, full-stack capstone |
-| [02: Notice Board](./projects/02-notice-board/) | React + S3 + Lambda | Assignment with 3 difficulty tiers |
+| [02: Notice Board](./projects/02-notice-board-Friday_Weekend_Challenge/) | React + S3 + Lambda | Assignment with 3 difficulty tiers |
 | [03: URL Bookmark Saver](./projects/03-url-bookmark-saver/) | React + Lambda + DynamoDB | Serverless bookmark app with CI/CD pipeline |
 | [04: Architecture Diagram](./projects/04-architecture-diagram/) | React + S3 + CloudFront | Static SPA deployed via Terraform |
 
@@ -58,7 +58,7 @@ cd workshops/fullstack-aws
 
 Prerequisites: AWS account (free tier works), AWS CLI, Terraform, Node.js 18+, Python 3.10+, Git.
 
-Start at [Chapter 01](./chapters/01-vibe-coding/).
+Start at [Chapter 01](./chapters/01-Fundamentals-OOD-VibeCoding-LogicBuilding/).
 
 ---
 

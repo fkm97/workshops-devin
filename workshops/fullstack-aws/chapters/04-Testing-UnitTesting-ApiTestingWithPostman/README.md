@@ -1,4 +1,4 @@
-# Chapter 3: Test-Driven Development
+# Chapter 4: Test-Driven Development
 
 Learn TDD by writing tests for the Employee API: first the test, then the code that makes it pass.
 
@@ -6,7 +6,7 @@ Learn TDD by writing tests for the Employee API: first the test, then the code t
 
 | File | Description |
 |------|-------------|
-| [tdd-lab.md](./tdd-lab.md) | TDD cycle lab: extend the Employee API using red/green/refactor |
+| [optional-extra-tdd-lab.md](./optional-extra-tdd-lab.md) | TDD cycle lab: extend the Employee API using red/green/refactor |
 
 ## Learning Outcomes
 

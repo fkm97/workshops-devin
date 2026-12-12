@@ -6,7 +6,7 @@ Extend the app built in Chapter 1 into a real employee management system backed 
 
 | File | Description |
 |------|-------------|
-| [employee-app.md](./employee-app.md) | Build a CRUD Employee API with FastAPI |
+| [optional-extra-employee-app.md](./optional-extra-employee-app.md) | Build a CRUD Employee API with FastAPI |
 | [mongodb.md](./mongodb.md) | Connect the API to MongoDB |
 
 ## Learning Outcomes
