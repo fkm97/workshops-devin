@@ -13,7 +13,7 @@
 ### Step 1: Navigate to the Terraform folder
 
 ```bash
-cd chapters/06-cloud-cicd/terraform
+cd chapters/08-A-Cloud-AWS-PracticeLabs/terraform
 ```
 
 ### Step 2: Initialize Terraform
@@ -147,7 +147,7 @@ Add these three secrets:
 
 To get the key contents (run from `workshops/fullstack-aws/`):
 ```bash
-cat chapters/06-cloud-cicd/terraform/ssh-keys/<your-name>-key.pem
+cat chapters/08-A-Cloud-AWS-PracticeLabs/terraform/ssh-keys/<your-name>-key.pem
 ```
 Copy everything including the `-----BEGIN RSA PRIVATE KEY-----` and `-----END RSA PRIVATE KEY-----` lines.
 
@@ -235,7 +235,7 @@ Refresh the browser: your change is live within seconds.
 When done, destroy all AWS resources to avoid charges:
 
 ```bash
-cd chapters/06-cloud-cicd/terraform
+cd chapters/08-A-Cloud-AWS-PracticeLabs/terraform
 terraform destroy
 ```
 

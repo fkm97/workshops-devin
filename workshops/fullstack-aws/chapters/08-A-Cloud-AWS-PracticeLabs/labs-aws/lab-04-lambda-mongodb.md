@@ -28,7 +28,7 @@ Browser / curl → API Gateway → Lambda → MongoDB on EC2
 
 ### Launch the instance using Terraform
 
-Reuse the Terraform template from the previous lab (`chapters/06-cloud-cicd/terraform/`). Port **27017** is already open in the security group: confirm it is there before applying:
+Reuse the Terraform template from the previous lab (`chapters/08-A-Cloud-AWS-PracticeLabs/terraform/`). Port **27017** is already open in the security group: confirm it is there before applying:
 
 ```bash
 # From the terraform folder
@@ -92,29 +92,52 @@ sudo systemctl enable mongod
 sudo systemctl start mongod
 ```
 
-### Allow external connections
+### Create a database user
 
-By default MongoDB only listens on localhost. Open it to all interfaces:
+Port 27017 is open to the internet so Lambda can reach it, which means MongoDB must require a username and password. Create a user that can only read and write the `company` database:
 
 ```bash
+mongosh
+```
+
+```js
+use admin
+
+db.createUser({
+  user: "labuser",
+  pwd: passwordPrompt(),
+  roles: [{ role: "readWrite", db: "company" }]
+})
+```
+
+Enter a strong password when prompted and save it: you will need it in Part 3. Type `exit` to leave mongosh.
+
+### Enable authentication and allow external connections
+
+By default MongoDB only listens on localhost and does not require a password. Turn on authentication, then open it to all interfaces:
+
+```bash
+printf 'security:\n  authorization: enabled\n' | sudo tee -a /etc/mongod.conf
 sudo sed -i 's/bindIp: 127.0.0.1/bindIp: 0.0.0.0/' /etc/mongod.conf
 sudo systemctl restart mongod
 ```
 
+> **Security:** Never open MongoDB to `0.0.0.0` without authentication. Unprotected databases on the internet are found and wiped by automated scanners within hours.
+
 ### Verify
 
 ```bash
-mongosh --eval "db.runCommand({ connectionStatus: 1 })"
+mongosh "mongodb://labuser@localhost:27017/company?authSource=admin" --eval "db.runCommand({ connectionStatus: 1 })"
 ```
 
-You should see `"ok": 1`. Note down the **EC2 public IP**: you will need it in Part 3.
+Enter the password when prompted. You should see `"ok": 1` and `labuser` under `authenticatedUsers`. Note down the **EC2 public IP**: you will need it in Part 3.
 
 ### Seed initial data
 
-While still SSH'd into the EC2, open mongosh and insert some employees:
+While still SSH'd into the EC2, connect as `labuser` (enter the password when prompted) and insert some employees:
 
 ```bash
-mongosh
+mongosh "mongodb://labuser@localhost:27017/company?authSource=admin"
 ```
 
 ```js
@@ -153,9 +176,18 @@ from pymongo import MongoClient
 
 MONGO_HOST = os.environ["MONGO_HOST"]
 MONGO_PORT = int(os.environ.get("MONGO_PORT", 27017))
+MONGO_USER = os.environ["MONGO_USER"]
+MONGO_PASSWORD = os.environ["MONGO_PASSWORD"]
 
 def get_client():
-    return MongoClient(host=MONGO_HOST, port=MONGO_PORT, serverSelectionTimeoutMS=5000)
+    return MongoClient(
+        host=MONGO_HOST,
+        port=MONGO_PORT,
+        username=MONGO_USER,
+        password=MONGO_PASSWORD,
+        authSource="admin",
+        serverSelectionTimeoutMS=5000,
+    )
 
 def lambda_handler(event, context):
     method = event.get("requestContext", {}).get("http", {}).get("method", "GET")
@@ -246,7 +278,11 @@ lambda-mongodb.zip
 1. Go to the **Configuration** tab → **Environment variables** → **Edit**
 2. Add:
    - Key: `MONGO_HOST`: Value: `<your EC2 public IP>`
+   - Key: `MONGO_USER`: Value: `labuser`
+   - Key: `MONGO_PASSWORD`: Value: `<the password you set in Part 1>`
 3. Click **Save**
+
+> **Security:** Lambda encrypts environment variables at rest, but anyone with access to the function can read them. In production, store the password in AWS Secrets Manager instead.
 
 ### Increase the timeout
 
@@ -348,6 +384,7 @@ Expected:
 | Concept | What happened |
 |---------|--------------|
 | Lambda + MongoDB | Lambda connects to MongoDB using `pymongo` and the EC2 public IP |
+| Database authentication | MongoDB requires a username and password because port 27017 is reachable from the internet |
 | Deployment package | Dependencies bundled as a zip: Lambda has no package manager |
 | Environment variables | Secrets and config kept out of code |
 | Cold start timeout | MongoDB TCP handshake needs a longer timeout than the default 3s |
